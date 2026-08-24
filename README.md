@@ -201,18 +201,8 @@ This project demonstrates:
 // Smooth transitions
 ```
 
-## 📝 Mini Project Description (For Viva)
+## 📝 Project Description
 
 The Habit Tracker with Calendar Heatmap is a web-based productivity application developed using HTML, CSS, and JavaScript. It allows users to track daily habits and visualize their consistency using a heatmap calendar similar to GitHub's contribution graph. The system calculates current and longest streaks, tracks total progress, and stores all data locally using browser storage to ensure persistence across sessions. The application features a responsive design, dark/light theme toggle, and motivational messages to encourage consistent habit building.
-
-## 👨💻 Author
-
-Created as part of 25 Mini Projects series
-
-## 📄 License
-
-Free to use for educational purposes
-
----
 
 **Start building better habits today! 📊🔥**
