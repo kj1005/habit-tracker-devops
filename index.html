@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker with Calendar Heatmap</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">
+    <img src="assets/logo.png" alt="Habit Tracker Logo">
+    <span>Habit Tracker</span>
+</h1>
+            <button class="theme-toggle" id="themeToggle">🌙</button>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="add-habit-section">
+                    <h3>Add New Habit</h3>
+                    <div class="input-group">
+                        <input type="text" id="habitInput" placeholder="Enter habit name..." maxlength="30">
+                        <button id="addHabitBtn">+</button>
+                    </div>
+                </div>
+
+                <div class="habits-list">
+                    <h3>Your Habits</h3>
+                    <div id="habitsList"></div>
+                </div>
+
+                <div class="stats-section">
+                    <h3>Statistics</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Current Streak</span>
+                        <span class="stat-value" id="currentStreak">0 days</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Longest Streak</span>
+                        <span class="stat-value" id="longestStreak">0 days</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Days</span>
+                        <span class="stat-value" id="totalDays">0 days</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">0% Complete</p>
+                </div>
+            </aside>
+
+            <!-- Calendar Section -->
+            <main class="calendar-section">
+                <div class="calendar-header">
+                    <h2 id="currentHabitName">Select a habit to track</h2>
+                    <div class="year-selector">
+                        <button id="prevYear">◀</button>
+                        <span id="currentYear">2024</span>
+                        <button id="nextYear">▶</button>
+                    </div>
+                </div>
+
+                <div class="calendar-legend">
+                    <span>Less</span>
+                    <div class="legend-colors">
+                        <div class="legend-box level-0"></div>
+                        <div class="legend-box level-1"></div>
+                        <div class="legend-box level-2"></div>
+                        <div class="legend-box level-3"></div>
+                        <div class="legend-box level-4"></div>
+                    </div>
+                    <span>More</span>
+                </div>
+
+                <div class="calendar-container" id="calendarContainer"></div>
+
+                <div class="motivational-message" id="motivationalMessage">
+                    🎯 Start tracking your habits today!
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

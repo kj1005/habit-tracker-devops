@@ -1,0 +1,72 @@
+---
+- name: Deploy Habit Tracker
+  hosts: web
+  become: true
+
+  tasks:
+
+    - name: Update apt packages
+      apt:
+        update_cache: yes
+        upgrade: dist
+
+    - name: Install Docker
+      apt:
+        name: docker.io
+        state: present
+
+    - name: Start Docker service
+      service:
+        name: docker
+        state: started
+        enabled: yes
+
+    - name: Create application directory
+      file:
+        path: /opt/habit-tracker
+        state: directory
+        mode: "0755"
+
+    - name: Copy application files
+      copy:
+        src: "{{ item }}"
+        dest: "/opt/habit-tracker/{{ item | basename }}"
+        mode: "0644"
+      loop:
+        - ../index.html
+        - ../style.css
+        - ../script.js
+
+    - name: Create assets directory
+      file:
+        path: /opt/habit-tracker/assets
+        state: directory
+        mode: "0755"
+
+    - name: Copy logo
+      copy:
+        src: ../assets/logo.png
+        dest: /opt/habit-tracker/assets/logo.png
+        mode: "0644"
+
+    - name: Copy Dockerfile
+      copy:
+        src: ../Dockerfile
+        dest: /opt/habit-tracker/Dockerfile
+        mode: "0644"
+
+    - name: Build Habit Tracker Docker image
+      community.docker.docker_image:
+        name: habit-tracker
+        source: build
+        build:
+          path: /opt/habit-tracker
+
+    - name: Run Habit Tracker container
+      community.docker.docker_container:
+        name: habit-tracker-container
+        image: habit-tracker
+        state: started
+        restart_policy: unless-stopped
+        ports:
+          - "80:80"

@@ -1,0 +1,11 @@
+.git
+.gitignore
+terraform/
+ansible/
+README.md
+*.pem
+*.key
+*.tfstate
+*.tfstate.*
+.terraform/
+.vscode/
